@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Field Research | Project Zero</title>
+
+<style>
+
+:root {
+    --bg:#080b18;
+    --card:#11182b;
+    --surface:#151d35;
+    --purple:#8657ff;
+    --cyan:#51d9e8;
+    --white:#fff;
+    --muted:#a4aec4;
+    --border:rgba(255,255,255,.09);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    background:var(--bg);
+    color:var(--white);
+    font-family:Arial,sans-serif;
+    line-height:1.7;
+}
+
+a {
+    text-decoration:none;
+    color:var(--cyan);
+}
+
+.container {
+    width:min(1150px,90%);
+    margin:auto;
+}
+
+header {
+    border-bottom:1px solid var(--border);
+    padding:22px 0;
+}
+
+nav {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo {
+    font-size:21px;
+    font-weight:900;
+    letter-spacing:3px;
+    color:white;
+}
+
+.logo span {
+    color:var(--purple);
+}
+
+.links {
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    font-size:13px;
+}
+
+.hero {
+    padding:90px 0;
+    background:
+    radial-gradient(circle at 80% 20%,
+    rgba(134,87,255,.2),transparent 40%);
+}
+
+.label {
+    color:var(--cyan);
+    text-transform:uppercase;
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:bold;
+}
+
+h1 {
+    font-size:clamp(38px,6vw,65px);
+    line-height:1.15;
+    margin:20px 0;
+}
+
+h1 span {
+    color:#a58aff;
+}
+
+.hero p {
+    color:var(--muted);
+    max-width:750px;
+}
+
+.tags {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+
+.tag {
+    background:rgba(134,87,255,.13);
+    padding:7px 13px;
+    border-radius:30px;
+    color:#c4b0ff;
+    font-size:12px;
+}
+
+section {
+    padding:65px 0;
+}
+
+.title {
+    font-size:32px;
+    margin:12px 0;
+}
+
+.desc {
+    color:var(--muted);
+    max-width:750px;
+    margin-bottom:30px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.card {
+    padding:28px;
+    border-radius:12px;
+    background:var(--card);
+    border:1px solid var(--border);
+}
+
+.card h3 {
+    margin:12px 0;
+}
+
+.card p {
+    font-size:14px;
+    color:var(--muted);
+}
+
+.icon {
+    font-size:25px;
+}
+
+.highlight {
+    padding:25px;
+    background:rgba(134,87,255,.1);
+    border-left:3px solid var(--purple);
+    border-radius:8px;
+    margin:25px 0;
+}
+
+.highlight p {
+    color:var(--muted);
+}
+
+.list {
+    padding-left:22px;
+    color:var(--muted);
+}
+
+.list li {
+    margin:12px 0;
+}
+
+.table-wrap {
+    overflow-x:auto;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:600px;
+    background:var(--card);
+}
+
+th,td {
+    text-align:left;
+    padding:16px;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+}
+
+th {
+    background:var(--surface);
+    color:var(--cyan);
+}
+
+td {
+    color:var(--muted);
+}
+
+.status {
+    display:inline-block;
+    background:rgba(81,217,232,.1);
+    color:var(--cyan);
+    padding:5px 11px;
+    border-radius:20px;
+    font-size:11px;
+}
+
+.source {
+    padding:20px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+
+.source p {
+    color:var(--muted);
+    font-size:13px;
+    margin:7px 0;
+}
+
+.sources {
+    display:grid;
+    gap:15px;
+}
+
+footer {
+    border-top:1px solid var(--border);
+    text-align:center;
+    padding:30px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+@media(max-width:700px) {
+
+    .grid {
+        grid-template-columns:1fr;
+    }
+
+    .title {
+        font-size:26px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="container">
+
+<nav>
+
+<a href="index.html" class="logo">
+PROJECT <span>ZERO</span>
+</a>
+
+<div class="links">
+
+<a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="benchmarking.html">Benchmarking</a>
+<a href="field-research.html">Field Research</a>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="container">
+
+<div class="label">
+PZ-RP-001 / Field Research
+</div>
+
+<h1>
+Hospital Field Research<br>
+<span>& Problem Validation</span>
+</h1>
+
+<p>
+A structured research framework for investigating
+outpatient department processes, operational delays,
+patient navigation and hospital service coordination
+in Indian government hospitals.
+</p>
+
+<div class="tags">
+
+<span class="tag">Healthcare Research</span>
+<span class="tag">India</span>
+<span class="tag">Field Investigation</span>
+<span class="tag">FR-001</span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- OBJECTIVES -->
+
+<section>
+
+<div class="container">
+
+<div class="label">01 / Research Objectives</div>
+
+<h2 class="title">What are we investigating?</h2>
+
+<p class="desc">
+Our objective is to understand the causes of unnecessary
+waiting and identify opportunities for operational
+improvement.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">01</div>
+<h3>Registration</h3>
+<p>Study registration processes, counter allocation
+and administrative delays.</p>
+</div>
+
+<div class="card">
+<div class="icon">02</div>
+<h3>Navigation</h3>
+<p>Investigate difficulties in finding departments
+and locating hospital services.</p>
+</div>
+
+<div class="card">
+<div class="icon">03</div>
+<h3>Consultation</h3>
+<p>Investigate appointment schedules, queue systems
+and consultation waiting times.</p>
+</div>
+
+<div class="card">
+<div class="icon">04</div>
+<h3>Diagnostics</h3>
+<p>Study the movement between consultations
+and diagnostic services.</p>
+</div>
+
+<div class="card">
+<div class="icon">05</div>
+<h3>Pharmacy</h3>
+<p>Investigate dispensing processes and pharmacy queues.</p>
+</div>
+
+<div class="card">
+<div class="icon">06</div>
+<h3>Coordination</h3>
+<p>Study information flow and coordination
+between hospital departments.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- METHODOLOGY -->
+
+<section style="background:#0c1020">
+
+<div class="container">
+
+<div class="label">02 / Methodology</div>
+
+<h2 class="title">Research Methods</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Process Mapping</h3>
+<p>Document the outpatient journey from hospital
+entry to completion of the visit.</p>
+</div>
+
+<div class="card">
+<h3>Stakeholder Interviews</h3>
+<p>Understand operational problems through
+appropriately approved interviews.</p>
+</div>
+
+<div class="card">
+<h3>Process Observation</h3>
+<p>Observe workflows and measure process durations
+under an approved protocol.</p>
+</div>
+
+<div class="card">
+<h3>Data Analysis</h3>
+<p>Analyse authorised aggregate operational data
+and identify recurring bottlenecks.</p>
+</div>
+
+<div class="card">
+<h3>Patient Experience</h3>
+<p>Investigate patient experience using approved
+research instruments.</p>
+</div>
+
+<div class="card">
+<h3>Comparative Research</h3>
+<p>Compare hospital findings with relevant Indian
+and international models.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PATIENT JOURNEY -->
+
+<section>
+
+<div class="container">
+
+<div class="label">03 / Patient Journey Mapping</div>
+
+<h2 class="title">Proposed Hospital Workflow</h2>
+
+<div class="highlight">
+
+<strong>Illustrative process map</strong>
+
+<p>
+Actual pathways differ between institutions and
+patient categories. We will document each selected
+hospital's real workflow separately.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>01. Hospital Entry</h3>
+<p>Arrival and initial service information.</p>
+</div>
+
+<div class="card">
+<h3>02. Registration</h3>
+<p>OPD registration and administrative processing.</p>
+</div>
+
+<div class="card">
+<h3>03. Department Allocation</h3>
+<p>Identifying the correct clinical department.</p>
+</div>
+
+<div class="card">
+<h3>04. Consultation Queue</h3>
+<p>Waiting and queue-management processes.</p>
+</div>
+
+<div class="card">
+<h3>05. Consultation</h3>
+<p>Clinical consultation.</p>
+</div>
+
+<div class="card">
+<h3>06. Diagnostics</h3>
+<p>Investigations where prescribed by the clinician.</p>
+</div>
+
+<div class="card">
+<h3>07. Pharmacy</h3>
+<p>Prescription processing and medicine dispensing.</p>
+</div>
+
+<div class="card">
+<h3>08. Completion</h3>
+<p>Completion of the patient's hospital visit.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INDICATORS -->
+
+<section style="background:#0c1020">
+
+<div class="container">
+
+<div class="label">04 / Measurement Framework</div>
+
+<h2 class="title">Research Indicators</h2>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Indicator</th>
+<th>Measurement</th>
+<th>Unit</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>Registration Time</td>
+<td>Registration completion minus start</td>
+<td>Minutes</td>
+</tr>
+
+<tr>
+<td>Consultation Waiting</td>
+<td>Consultation start minus queue entry</td>
+<td>Minutes</td>
+</tr>
+
+<tr>
+<td>Diagnostic Waiting</td>
+<td>Investigation start minus service arrival</td>
+<td>Minutes</td>
+</tr>
+
+<tr>
+<td>Pharmacy Waiting</td>
+<td>Dispensing completion minus queue entry</td>
+<td>Minutes</td>
+</tr>
+
+<tr>
+<td>Total Visit Duration</td>
+<td>Visit completion minus hospital arrival</td>
+<td>Minutes</td>
+</tr>
+
+<tr>
+<td>Navigation Difficulty</td>
+<td>Structured feedback</td>
+<td>Score</td>
+</tr>
+
+<tr>
+<td>Patient Experience</td>
+<td>Approved questionnaire</td>
+<td>Score</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ETHICS -->
+
+<section>
+
+<div class="container">
+
+<div class="label">05 / Ethics and Privacy</div>
+
+<h2 class="title">Responsible Research</h2>
+
+<div class="highlight">
+
+<strong>Field research is not yet authorised.</strong>
+
+<p>
+This page documents the proposed methodology.
+No hospital observations, participant interviews,
+surveys or patient-data collection should begin until
+the relevant institutional and ethics requirements
+have been addressed.
+</p>
+
+</div>
+
+<ul class="list">
+
+<li>Obtain institutional permission.</li>
+
+<li>Obtain the appropriate Ethics Committee
+determination and approval where required.</li>
+
+<li>Use approved participant information
+and consent documents.</li>
+
+<li>Do not collect patient identifiers or ABHA IDs.</li>
+
+<li>Do not collect diagnoses or clinical records.</li>
+
+<li>Protect confidential institutional information.</li>
+
+<li>Do not record or photograph patients.</li>
+
+<li>Do not interfere with clinical operations.</li>
+
+<li>Use aggregate data wherever possible.</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<!-- EXECUTION -->
+
+<section style="background:#0c1020">
+
+<div class="container">
+
+<div class="label">06 / Execution Roadmap</div>
+
+<h2 class="title">Research Progression</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<span class="status">Current Phase</span>
+
+<h3>Phase 1 — Preparation</h3>
+
+<p>
+Finalize the protocol, research questions,
+indicators and supporting literature.
+</p>
+
+</div>
+
+<div class="card">
+
+<span class="status">Pending</span>
+
+<h3>Phase 2 — Institutional Engagement</h3>
+
+<p>
+Identify a suitable research supervisor,
+hospital partner and approval pathway.
+</p>
+
+</div>
+
+<div class="card">
+
+<span class="status">Pending</span>
+
+<h3>Phase 3 — Approvals</h3>
+
+<p>
+Submit the research protocol for the
+required institutional and ethics review.
+</p>
+
+</div>
+
+<div class="card">
+
+<span class="status">Pending</span>
+
+<h3>Phase 4 — Field Research</h3>
+
+<p>
+Conduct approved field investigations
+and collect authorised data.
+</p>
+
+</div>
+
+<div class="card">
+
+<span class="status">Pending</span>
+
+<h3>Phase 5 — Analysis</h3>
+
+<p>
+Analyse findings and establish
+evidence-based problem statements.
+</p>
+
+</div>
+
+<div class="card">
+
+<span class="status">Pending</span>
+
+<h3>Phase 6 — Recommendations</h3>
+
+<p>
+Identify priorities for operational
+improvement and solution development.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- REFERENCES -->
+
+<section>
+
+<div class="container">
+
+<div class="label">07 / Research References</div>
+
+<h2 class="title">Official Guidelines</h2>
+
+<div class="sources">
+
+<div class="source">
+
+<strong>ICMR National Ethical Guidelines</strong>
+
+<p>
+National Ethical Guidelines for Biomedical and
+Health Research Involving Human Participants.
+</p>
+
+<a href="https://www.icmr.gov.in/icmrobject/uploads/Guidelines/1724914217_handbook_on_icmr_ethical_guidelines_2018.pdf"
+target="_blank">Read ICMR Handbook →</a>
+
+</div>
+
+<div class="source">
+
+<strong>ICMR Ethics Guidance — 2026</strong>
+
+<p>
+Operational Guidelines for Single Ethics Review
+of Multicentre Research in India.
+</p>
+
+<a href="https://ethics.ncdirindia.org/icmr_ethical_guidelines.aspx/Default.aspx"
+target="_blank">View ICMR Ethics Resources →</a>
+
+</div>
+
+<div class="source">
+
+<strong>Digital Personal Data Protection Rules</strong>
+
+<p>
+Government of India's Digital Personal Data
+Protection Rules, 2025.
+</p>
+
+<a href="https://www.meity.gov.in/"
+target="_blank">MeitY Official Website →</a>
+
+</div>
+
+<div class="source">
+
+<strong>ABDM Privacy Policy</strong>
+
+<p>
+Privacy and information-security principles
+for the Ayushman Bharat Digital Mission.
+</p>
+
+<a href="https://abdm.gov.in/"
+target="_blank">ABDM Official Website →</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="highlight">
+
+<div class="label">Research Status</div>
+
+<h2>Protocol preparation in progress.</h2>
+
+<p>
+The next milestone is institutional engagement
+and the establishment of an appropriate research
+approval pathway. Field data collection remains
+on hold until applicable approvals are obtained.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+PROJECT ZERO
+
+<p>Research. Innovate. Transform.</p>
+
+<p style="margin-top:8px">
+PZ-RP-001-FR-001 | Version 1.0 | 2026
+</p>
+
+<p style="margin-top:8px">
+Independent research initiative.
+Not an official government or hospital platform.
+</p>
+
+</footer>
+
+</body>
+
+</html>
