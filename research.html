@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PZ-RP-001 | Healthcare Research | Project Zero</title>
+
+<style>
+:root {
+    --bg: #080b18;
+    --card: #11182b;
+    --purple: #8657ff;
+    --cyan: #51d9e8;
+    --white: #fff;
+    --muted: #a4aec4;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+.container {
+    width: min(1150px, 90%);
+    margin: auto;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    padding: 22px 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-size: 20px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+}
+
+.hero {
+    padding: 85px 0 65px;
+    background:
+    radial-gradient(circle at 80% 20%,
+    rgba(134,87,255,.18), transparent 40%);
+}
+
+.label {
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #a58aff;
+}
+
+.hero p {
+    max-width: 750px;
+    color: var(--muted);
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.badge {
+    background: rgba(134,87,255,.13);
+    border: 1px solid rgba(134,87,255,.3);
+    color: #c0aaff;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+section {
+    padding: 65px 0;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.section-desc {
+    color: var(--muted);
+    max-width: 750px;
+    margin-bottom: 30px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.card h3 {
+    margin: 12px 0;
+    font-size: 20px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card .country {
+    color: var(--cyan);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.stat {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.stat h3 {
+    font-size: 29px;
+    color: #a58aff;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    color: var(--cyan);
+    background: #151d35;
+}
+
+td {
+    color: var(--muted);
+}
+
+.highlight {
+    background: rgba(134,87,255,.09);
+    border-left: 3px solid var(--purple);
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 6px;
+}
+
+.highlight p {
+    color: var(--muted);
+}
+
+.list {
+    padding-left: 22px;
+    color: var(--muted);
+}
+
+.list li {
+    margin: 10px 0;
+}
+
+.sources {
+    display: grid;
+    gap: 15px;
+}
+
+.source {
+    background: var(--card);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.source p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.source a {
+    font-size: 13px;
+}
+
+footer {
+    padding: 30px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media(max-width:700px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container header">
+
+<a href="index.html" class="logo">
+PROJECT <span>ZERO</span>
+</a>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="#overview">Overview</a>
+<a href="#benchmarking">Benchmarking</a>
+<a href="#findings">Findings</a>
+<a href="#methodology">Methodology</a>
+</nav>
+
+</div>
+</header>
+
+<main>
+
+<div class="hero" id="overview">
+<div class="container">
+
+<div class="label">Research Programme PZ-RP-001</div>
+
+<h1>
+Improving Patient Flow<br>
+<span>& Reducing Unnecessary Waiting</span>
+</h1>
+
+<p>
+A research initiative investigating patient movement,
+administrative processes, operational bottlenecks and
+waiting times in Indian government hospitals.
+</p>
+
+<div class="meta">
+<span class="badge">Healthcare Systems</span>
+<span class="badge">India</span>
+<span class="badge">Research Phase</span>
+<span class="badge">Version 1.0</span>
+</div>
+
+</div>
+</div>
+
+<section>
+<div class="container">
+
+<div class="label">01 / Research Purpose</div>
+
+<h2 class="section-title">Why are patients waiting?</h2>
+
+<p class="section-desc">
+Long hospital visits may involve multiple stages.
+We aim to identify which stages create avoidable
+delays and what operational improvements are feasible.
+</p>
+
+<div class="highlight">
+<strong>Central Research Question</strong>
+<p>
+How can Indian government hospitals improve outpatient
+patient flow and reduce avoidable waiting through
+better coordination, information, process design
+and appropriate technology?
+</p>
+</div>
+
+<h3>Research Objectives</h3>
+
+<ul class="list">
+<li>Map the complete outpatient journey.</li>
+<li>Identify administrative and operational bottlenecks.</li>
+<li>Study existing Indian and international systems.</li>
+<li>Evaluate accessibility and affordability.</li>
+<li>Identify gaps in existing solutions.</li>
+<li>Develop and evaluate practical improvement concepts.</li>
+</ul>
+
+</div>
+</section>
+
+<section id="benchmarking" style="background:#0c1020">
+
+<div class="container">
+
+<div class="label">02 / Global Benchmarking</div>
+
+<h2 class="section-title">What already exists?</h2>
+
+<p class="section-desc">
+We will study successful implementations and
+understand their limitations before designing
+our own solution.
+</p>
+
+<div class="card-grid">
+
+<div class="card">
+
+<div class="country">India</div>
+
+<h3>ABDM Scan & Register</h3>
+
+<p>
+QR-based digital OPD registration using ABHA-enabled
+applications and consent-based sharing of patient
+demographic information.
+</p>
+
+<p style="margin-top:15px">
+<strong>Learning:</strong> Simplify registration and
+reduce repetitive data entry.
+</p>
+
+<a href="https://abdm.gov.in/"
+target="_blank">Official ABDM Website →</a>
+
+</div>
+
+<div class="card">
+
+<div class="country">Singapore</div>
+
+<h3>HealthHub</h3>
+
+<p>
+Appointment booking, rescheduling, mobile
+pre-registration and queue-number visibility.
+</p>
+
+<p style="margin-top:15px">
+<strong>Learning:</strong> Make appointment and
+queue information accessible to patients.
+</p>
+
+<a href="https://www.healthhub.sg/"
+target="_blank">Official HealthHub Website →</a>
+
+</div>
+
+<div class="card">
+
+<div class="country">United Kingdom</div>
+
+<h3>NHS App</h3>
+
+<p>
+Hospital referrals, appointments, waiting-list
+information and additional patient services.
+</p>
+
+<p style="margin-top:15px">
+<strong>Learning:</strong> Connect different stages
+of the patient appointment journey.
+</p>
+
+<a href="https://www.nhs.uk/nhs-app/"
+target="_blank">Official NHS App Website →</a>
+
+</div>
+
+<div class="card">
+
+<div class="country">Indian Research</div>
+
+<h3>OPD Patient-Flow Studies</h3>
+
+<p>
+Recent research investigates patient waiting times,
+registration processes, guidance infrastructure
+and hospital operational design.
+</p>
+
+<p style="margin-top:15px">
+<strong>Learning:</strong> Registration is only one
+part of the complete patient journey.
+</p>
+
+<a href="https://link.springer.com/article/10.1186/s12913-026-16042-4"
+target="_blank">Read Research Study →</a>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+<div class="label">03 / Existing Evidence</div>
+
+<h2 class="section-title">Indian digital registration</h2>
+
+<p class="section-desc">
+Government-reported adoption of Scan & Register
+under the Ayushman Bharat Digital Mission.
+</p>
+
+<div class="stats">
+
+<div class="stat">
+<h3>25 Crore</h3>
+<p>OPD registrations reported by August 2026</p>
+</div>
+
+<div class="stat">
+<h3>30,800</h3>
+<p>Participating healthcare facilities</p>
+</div>
+
+<div class="stat">
+<h3>~4 Lakh</h3>
+<p>Daily users reported by the government</p>
+</div>
+
+</div>
+
+<div class="highlight">
+<p>
+These figures are government-reported adoption metrics.
+They do not establish that the entire hospital journey
+has become faster. Registration and consultation
+waiting times must be measured separately.
+</p>
+</div>
+
+</div>
+</section>
+
+<section id="findings" style="background:#0c1020">
+
+<div class="container">
+
+<div class="label">04 / Preliminary Research Findings</div>
+
+<h2 class="section-title">Potential areas of investigation</h2>
+
+<div class="card-grid">
+
+<div class="card">
+<h3>01. Registration</h3>
+<p>
+Manual registration, counter allocation,
+duplicate information entry and digital accessibility.
+</p>
+</div>
+
+<div class="card">
+<h3>02. Department Navigation</h3>
+<p>
+Difficulty finding departments, consultation rooms
+and service counters.
+</p>
+</div>
+
+<div class="card">
+<h3>03. Consultation Queue</h3>
+<p>
+Unclear queue status, uncertain waiting times
+and appointment coordination.
+</p>
+</div>
+
+<div class="card">
+<h3>04. Diagnostics</h3>
+<p>
+Movement between consultation, investigations
+and diagnostic service counters.
+</p>
+</div>
+
+<div class="card">
+<h3>05. Pharmacy</h3>
+<p>
+Dispensing queues, counter allocation and
+multi-stop patient movement.
+</p>
+</div>
+
+<div class="card">
+<h3>06. Information Access</h3>
+<p>
+Lack of clear instructions and real-time
+information for patients.
+</p>
+</div>
+
+</div>
+
+<div class="highlight">
+<strong>Important research distinction</strong>
+<p>
+These are investigation areas, not confirmed
+deficiencies in every hospital. Their prevalence
+and causes must be established through field research.
+</p>
+</div>
+
+</div>
+</section>
+
+<section id="methodology">
+
+<div class="container">
+
+<div class="label">05 / Research Methodology</div>
+
+<h2 class="section-title">How we will investigate</h2>
+
+<div class="card-grid">
+
+<div class="card">
+<h3>Phase 1 — Desk Research</h3>
+<p>
+Study existing Indian projects, foreign models,
+academic research and government initiatives.
+</p>
+</div>
+
+<div class="card">
+<h3>Phase 2 — Problem Validation</h3>
+<p>
+Develop research questions and conduct
+authorised stakeholder consultations.
+</p>
+</div>
+
+<div class="card">
+<h3>Phase 3 — Field Investigation</h3>
+<p>
+With institutional permission, investigate
+patient-flow stages and operational processes.
+</p>
+</div>
+
+<div class="card">
+<h3>Phase 4 — Comparative Analysis</h3>
+<p>
+Compare observed problems with existing
+systems and identify validated gaps.
+</p>
+</div>
+
+<div class="card">
+<h3>Phase 5 — Solution Design</h3>
+<p>
+Develop low-cost and accessible solution concepts.
+</p>
+</div>
+
+<div class="card">
+<h3>Phase 6 — Evaluation</h3>
+<p>
+Evaluate solutions through authorised pilot
+testing and measurable indicators.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section style="background:#0c1020">
+
+<div class="container">
+
+<div class="label">06 / Measurement Framework</div>
+
+<h2 class="section-title">What will we measure?</h2>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>Indicator</th>
+<th>What it measures</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Total patient journey time</td>
+<td>Arrival to completion of the hospital visit</td>
+</tr>
+
+<tr>
+<td>Registration waiting time</td>
+<td>Arrival at registration to registration completion</td>
+</tr>
+
+<tr>
+<td>Consultation waiting time</td>
+<td>Arrival at consultation queue to consultation start</td>
+</tr>
+
+<tr>
+<td>Diagnostic waiting time</td>
+<td>Time spent waiting for diagnostic services</td>
+</tr>
+
+<tr>
+<td>Pharmacy waiting time</td>
+<td>Arrival at pharmacy to medicine dispensing completion</td>
+</tr>
+
+<tr>
+<td>Patient navigation</td>
+<td>Time and difficulty involved in locating services</td>
+</tr>
+
+<tr>
+<td>Patient experience</td>
+<td>Feedback on clarity, accessibility and service experience</td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+<p style="color:var(--muted);margin-top:20px;font-size:12px">
+All indicators will be measured using an approved
+research protocol. Emergency patients will not be
+subjected to ordinary queue-management interventions.
+</p>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+<div class="label">07 / Research References</div>
+
+<h2 class="section-title">Sources & Publications</h2>
+
+<div class="sources">
+
+<div class="source">
+<strong>1. National Health Authority / Government of India</strong>
+<p>Scan & Register national adoption, 7 August 2026.</p>
+<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295972"
+target="_blank">Read Government Report →</a>
+</div>
+
+<div class="source">
+<strong>2. BMC Health Services Research</strong>
+<p>
+Effectiveness of Scan and Share in reducing OPD
+registration waiting time. Published 18 November 2026.
+</p>
+<a href="https://link.springer.com/article/10.1186/s12913-026-16042-4"
+target="_blank">Read Research Paper →</a>
+</div>
+
+<div class="source">
+<strong>3. Singapore HealthHub</strong>
+<p>Appointment management and mobile pre-registration.</p>
+<a href="https://support.healthhub.sg/hc/en-us/articles/64466677684249-Book-and-Manage-Appointments-Easily"
+target="_blank">Read Official Documentation →</a>
+</div>
+
+<div class="source">
+<strong>4. NHS England Digital</strong>
+<p>Hospital and specialist appointments in the NHS App.</p>
+<a href="https://digital.nhs.uk/services/nhs-app/nhs-app-features/hospital-referrals-and-appointments-in-the-nhs-app"
+target="_blank">Read Official Documentation →</a>
+</div>
+
+<div class="source">
+<strong>5. International Journal of Community Medicine and Public Health</strong>
+<p>
+Stage-wise analysis of outpatient department patient
+flow and waiting time at a government tertiary teaching
+hospital in North India.
+</p>
+<a href="https://www.ijcmph.com/index.php/ijcmph/article/view/16572"
+target="_blank">Read Research Paper →</a>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+<div class="highlight">
+
+<div class="label">Research Status</div>
+
+<h2 style="margin:12px 0">Desk research initiated.</h2>
+
+<p>
+The existing models and studies provide a starting
+point. We have not yet established the exact causes
+of unnecessary waiting at any particular hospital.
+The next phase is structured problem validation.
+</p>
+
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+
+PROJECT ZERO<br>
+Research. Innovate. Transform.
+
+<p style="margin-top:10px">
+PZ-RP-001 | Healthcare Research Programme | 2026
+</p>
+
+<p style="margin-top:8px">
+Independent research initiative. Not an official
+government or hospital platform.
+</p>
+
+</div>
+</footer>
+
+</body>
+</html>
